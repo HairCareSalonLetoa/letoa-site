@@ -72,3 +72,67 @@ textarea.f-input { min-height:240px; line-height:1.9; resize:vertical; }
 .saito-for li { display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.9; color:#52564c; background:#f1efe7; border:1px solid #e3e0d4; border-radius:2px; padding:14px 18px; }
 .saito-for li i { color:#6f7861; font-size:12px; margin-top:8px; }
 .saito-quote-mark { font-family:'Cormorant Garamond',serif; color:#b7bcab; font-size:28px; line-height:1; margin-bottom:10px; }
+
+/* ── 紹介ページの色の帯（2026-11-27 ボブ「もう少し色に変化をつけて見やすく」）──
+   レトアのトップと同じように、節ごとに背景を 生成り／薄い灰／濃い墨／薄い緑 で切り替える。
+   色はレトアの色（rice #fbfaf6・cloud #f1efe7・ink #33352f・moss #6f7861・clay #9c8f7a）と、その薄い色だけ。 */
+.sp-band { padding:56px 0; }
+@media (min-width: 768px) { .sp-band { padding:72px 0; } }
+.sp-in { max-width:48rem; margin:0 auto; padding:0 24px; }
+@media (min-width: 768px) { .sp-in { padding:0 32px; } }
+.sp-rice  { background:#fbfaf6; }
+.sp-cloud { background:#f1efe7; }
+.sp-sage  { background:#eaeee3; }
+.sp-dark  { background:#33352f; color:#fbfaf6; }
+.sp-hero  { background:linear-gradient(180deg, #e6ebdd 0%, #eef1e8 55%, #fbfaf6 100%); padding-top:64px; }
+@media (min-width: 768px) { .sp-hero { padding-top:96px; } }
+
+/* 見出しの頭に、短い色の線 */
+.sp-h { display:flex; align-items:center; gap:12px; }
+.sp-h::before { content:""; width:22px; height:2px; border-radius:2px; background:#6f7861; flex-shrink:0; }
+.sp-dark .sp-h::before { background:#b7bcab; }
+
+/* 濃い帯の中は、文字を明るく */
+.sp-dark .text-ink { color:#fbfaf6; }
+.sp-dark .text-sumi { color:rgba(251,250,246,.84); }
+.sp-dark .text-clay { color:#c9cdbd; }
+
+/* 名前のカード（いちばん上） */
+.sp-name { background:#fff; border:1px solid #dfe3d6; border-left:3px solid #6f7861; border-radius:4px; padding:20px 22px; display:flex; align-items:center; gap:20px; box-shadow:0 6px 24px -18px rgba(51,53,47,.35); }
+
+/* ごあいさつの大事な言葉に、薄い緑のマーカー */
+.sp-mark { color:#33352f; background:linear-gradient(transparent 58%, #dfe6d2 58%); padding:0 .1em; }
+
+/* 得意なこと: 白いカードに、ひとつずつ色の違う丸いアイコン */
+.sp-card { background:#fff; border:1px solid #e3e0d4; border-left:3px solid var(--ac); border-radius:4px; padding:20px 22px; display:flex; gap:16px; align-items:flex-start; }
+.sp-ico { width:38px; height:38px; border-radius:999px; display:grid; place-items:center; flex-shrink:0; background:var(--tint); color:var(--ac); font-size:15px; }
+.sp-c1 { --ac:#6f7861; --tint:#e6eadd; }  /* カット: 緑 */
+.sp-c2 { --ac:#a87f6e; --tint:#f3e7e1; }  /* カラー: 血色のローズ */
+.sp-c3 { --ac:#7c8a8a; --tint:#e5eceb; }  /* ヘッドスパ: 落ち着いた青みの灰 */
+.sp-c4 { --ac:#9c8f7a; --tint:#f0ebe1; }  /* お悩み: 砂色 */
+
+/* こんな方に: 薄い緑の帯の上に白いカード。いちばん上の「特に」は緑で目立たせる */
+.sp-sage .saito-for li { background:#fff; border-color:#dfe3d6; }
+.sp-sage .saito-for li i { display:grid; place-items:center; width:22px; height:22px; border-radius:999px; background:#e6eadd; color:#6f7861; font-size:10px; margin-top:4px; flex-shrink:0; }
+.sp-sage .saito-for li.sp-top { background:#6f7861; border-color:#6f7861; color:#fbfaf6; font-weight:400; }
+.sp-sage .saito-for li.sp-top i { background:#fbfaf6; color:#6f7861; }
+
+/* ストーリー: 点と英字を、緑と砂色の交互に。ことばのカードは緑 */
+.sp-tl { border-color:#cfd4c4 !important; }
+.sp-tl > div:nth-child(even) > span { background:#9c8f7a; }
+.sp-tl > div:nth-child(even) > .font-corm { color:#9c8f7a; }
+.sp-quote { background:#6f7861; border-radius:4px; color:#fbfaf6; }
+.sp-quote .text-ink { color:#fbfaf6; }
+.sp-quote .text-clay { color:#e3e6da; }
+.sp-quote .saito-quote-mark { color:#cdd3c1; }
+
+/* プロフィール: 灰の帯の上に、白い表 */
+.sp-cloud table.cond { background:#fff; border:1px solid #e3e0d4; border-radius:4px; border-collapse:separate; border-spacing:0; overflow:hidden; }
+.sp-cloud .cond th { padding-left:18px; color:#6f7861; }
+.sp-cloud .cond td { padding-right:16px; }
+.sp-cloud .cond tr:last-child th, .sp-cloud .cond tr:last-child td { border-bottom:0; }
+.sp-cloud .write { background:#fff; }
+
+/* さいごの「お店へ」: 濃い帯に、明るいボタン */
+.sp-cta a.text-ink { background:#fbfaf6; color:#33352f; border-color:#fbfaf6; }
+.sp-cta a.text-ink:hover { background:#e6ebdd; color:#33352f; }
