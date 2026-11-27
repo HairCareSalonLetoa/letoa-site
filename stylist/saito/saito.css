@@ -1,0 +1,74 @@
+/* 斎藤さんのブログ（紹介ページ・ブログ一覧・記事ページで使う） */
+[hidden] { display:none !important; }
+.ul-soft { background-image:linear-gradient(#9c8f7a,#9c8f7a); background-size:0% 1px; background-repeat:no-repeat; background-position:left bottom; transition:background-size .45s ease; }
+.ul-soft:hover { background-size:100% 1px; }
+.name-en { font-family:'Cormorant Garamond',serif; font-style:italic; letter-spacing:.06em; }
+
+/* カード（レトアのブログ一覧と同じ形） */
+.saito-noimg { display:grid; place-items:center; background:#f1efe7; }
+.saito-noimg span { font-family:'Cormorant Garamond',serif; font-style:italic; color:#9c8f7a; font-size:22px; letter-spacing:.08em; }
+.saito-cats { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:36px; }
+.saito-cats button { font-size:12px; letter-spacing:.12em; color:#6f7861; border:1px solid #b7bcab; border-radius:999px; padding:6px 14px; background:transparent; }
+.saito-cats button[aria-pressed="true"] { background:#33352f; border-color:#33352f; color:#fbfaf6; }
+.saito-more { display:block; margin:36px auto 0; border:1px solid #e3e0d4; border-radius:999px; padding:12px 26px; font-size:13px; color:#52564c; background:#fff; }
+.saito-tools { display:flex; gap:8px; margin-top:12px; }
+.saito-tools button, .saito-owner button { border:1px solid #e3e0d4; border-radius:999px; padding:4px 12px; font-size:12px; color:#52564c; background:#fff; white-space:nowrap; }
+.saito-tools button.del, .saito-owner button.del { border-color:#e6c9c3; color:#7a3b31; }
+.saito-owner { display:flex; gap:8px; margin-left:auto; }
+
+/* 記事 */
+.article-body { line-height:2.15; }
+.article-body p { margin-bottom:1.6rem; overflow-wrap:anywhere; }
+.article-body h2 { font-family:'Zen Old Mincho',serif; font-size:1.2rem; line-height:1.7; color:#33352f; margin:2.6rem 0 1.1rem; padding-left:.85rem; border-left:2px solid #9c8f7a; }
+.article-body strong { color:#33352f; font-weight:500; background:linear-gradient(transparent 62%, #ebe5d5 62%); }
+.saito-cover { max-height:70vh; }
+.saito-gallery { display:grid; gap:10px; grid-template-columns:repeat(2, 1fr); margin:8px 0 10px; }
+.saito-gallery img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:2px; background:#f1efe7; }
+.saito-share { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; padding-top:26px; border-top:1px solid #e3e0d4; }
+.saito-share a, .saito-share button { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:9px 18px; font-size:13px; letter-spacing:.06em; }
+.saito-share-line { background:#06C755; color:#fff; }
+.saito-share-copy { border:1px solid #e3e0d4; color:#52564c; background:#fff; }
+.saito-author { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 16px; border:1px solid #e3e0d4; background:#f1efe7; border-radius:4px; padding:22px 24px; }
+.saito-author a { white-space:nowrap; flex-shrink:0; }
+.saito-gallery a:only-child { grid-column:1 / -1; }
+.saito-gallery a:only-child img { aspect-ratio:auto; max-height:70vh; }
+.saito-prevnext { display:grid; gap:12px; grid-template-columns:1fr; }
+@media (min-width: 640px) { .saito-prevnext { grid-template-columns:1fr 1fr; } }
+
+/* 斎藤さん専用の「書く」箱（コメント欄のような形・合言葉が要る） */
+.write { margin-top:40px; border:1px solid #e3e0d4; border-radius:6px; background:#f1efe7; }
+.write summary { list-style:none; cursor:pointer; padding:16px 20px; font-size:14px; color:#52564c; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.write summary::-webkit-details-marker { display:none; }
+.write summary::after { content:"＋"; color:#9c8f7a; }
+.write[open] summary::after { content:"－"; }
+.write form { padding:0 20px 22px; }
+.f-label { display:block; font-family:'Zen Old Mincho',serif; font-size:14px; color:#33352f; margin:18px 0 6px; }
+.f-input { width:100%; background:#fff; border:1px solid #e3e0d4; border-radius:4px; padding:11px 13px; font-size:16px; color:#33352f; font-family:inherit; }
+.f-input:focus { outline:2px solid #9c8f7a; outline-offset:1px; }
+textarea.f-input { min-height:240px; line-height:1.9; resize:vertical; }
+.f-note { font-size:12px; color:#9c8f7a; margin-top:6px; line-height:1.7; }
+.f-bar { display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+.f-bar button, .f-pick, .f-ghost { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:1px solid #e3e0d4; border-radius:999px; padding:7px 14px; font-size:13px; color:#52564c; background:#fff; }
+.f-editing { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid #c9d1bb; border-radius:4px; padding:10px 13px; margin-top:16px; font-size:13px; color:#3f4a33; }
+.thumbs { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+.thumb { position:relative; width:84px; height:84px; border-radius:4px; overflow:hidden; border:1px solid #e3e0d4; background:#fff; }
+.thumb img { width:100%; height:100%; object-fit:cover; }
+.thumb .x { position:absolute; top:4px; right:4px; width:24px; height:24px; border-radius:999px; background:rgba(51,53,47,.75); color:#fff; font-size:12px; }
+.thumb .cv { position:absolute; left:4px; bottom:4px; border-radius:999px; background:rgba(251,250,246,.92); color:#33352f; font-size:10px; padding:2px 7px; }
+.f-row { display:flex; gap:10px; margin-top:22px; }
+.f-send { flex:1; background:#33352f; color:#fbfaf6; border-radius:999px; padding:14px; font-size:15px; letter-spacing:.08em; }
+.f-send:disabled { opacity:.45; }
+.f-msg { border-radius:4px; padding:10px 13px; font-size:13px; line-height:1.8; margin-top:14px; display:none; }
+.f-msg.ok { display:block; background:#eef1e8; color:#3f4a33; border:1px solid #c9d1bb; }
+.f-msg.ng { display:block; background:#f7ecea; color:#7a3b31; border:1px solid #e6c9c3; }
+.f-preview { margin-top:18px; background:#fbfaf6; border:1px dashed #b7bcab; border-radius:4px; padding:20px; }
+.f-preview h3 { font-family:'Zen Old Mincho',serif; font-size:22px; line-height:1.5; color:#33352f; margin:6px 0 14px; }
+.f-preview img.pv-cover { width:100%; border-radius:2px; margin-bottom:16px; }
+.saito-sep { display:none; }
+@media (min-width: 768px) { .saito-sep { display:inline; } }
+
+/* こんな方に・ストーリー */
+.saito-for { display:grid; gap:10px; }
+.saito-for li { display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.9; color:#52564c; background:#f1efe7; border:1px solid #e3e0d4; border-radius:2px; padding:14px 18px; }
+.saito-for li i { color:#6f7861; font-size:12px; margin-top:8px; }
+.saito-quote-mark { font-family:'Cormorant Garamond',serif; color:#b7bcab; font-size:28px; line-height:1; margin-bottom:10px; }
