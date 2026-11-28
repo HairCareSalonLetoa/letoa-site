@@ -67,6 +67,7 @@ ${main}
   </div>
 </footer>
 <script src="/stylist/saito/saito.js" defer></script>
+<script src="/assets/count.js" defer></script>
 </body>
 </html>`;
 }

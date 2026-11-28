@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>見られた数｜Letoa</title>
+<style>
+  :root { --bg:#fbfaf6; --card:#fff; --cloud:#f1efe7; --line:#e3e0d4; --haze:#b7bcab; --moss:#6f7861; --clay:#9c8f7a; --sumi:#52564c; --ink:#33352f; --bad:#a1513f; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.7; }
+  .wrap { max-width:46rem; margin:0 auto; padding:28px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+  header p { margin:0; }
+  .brand { font-family: Georgia, "Times New Roman", serif; font-style:italic; font-size:26px; }
+  .sub { color:var(--clay); font-size:12px; letter-spacing:.08em; }
+  h1 { font-size:20px; font-weight:600; margin:14px 0 4px; }
+  h2 { font-size:15px; font-weight:600; margin:0 0 12px; display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:18px; height:2px; background:var(--moss); border-radius:2px; flex-shrink:0; }
+  .note { color:var(--sumi); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px; margin-top:16px; }
+  label { display:block; font-size:13px; color:var(--sumi); }
+  input[type=password] { width:100%; font-size:16px; padding:12px 14px; border:1px solid var(--haze); border-radius:6px; margin:6px 0 10px; background:#fff; color:var(--ink); }
+  .check { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--sumi); margin:6px 0; }
+  .check input { width:18px; height:18px; accent-color:var(--moss); }
+  button { font:inherit; cursor:pointer; }
+  .btn { background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:11px 26px; font-size:14px; letter-spacing:.06em; margin-top:8px; }
+  .btn.light { background:transparent; color:var(--sumi); border:1px solid var(--haze); padding:8px 18px; font-size:13px; }
+  .err { color:var(--bad); font-size:13px; min-height:1.4em; margin:6px 0 0; }
+  .range { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .range button { border:1px solid var(--haze); background:#fff; color:var(--sumi); border-radius:999px; padding:7px 16px; font-size:13px; }
+  .range button[aria-pressed=true] { background:var(--moss); border-color:var(--moss); color:#fff; }
+  .tiles { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:16px; }
+  @media (min-width:640px){ .tiles { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px 16px; }
+  .tile.main { border-left:3px solid var(--moss); }
+  .tile .k { font-size:12px; color:var(--sumi); }
+  .tile .v { font-size:28px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.3; }
+  .tile .u { font-size:12px; color:var(--clay); margin-left:3px; font-weight:400; }
+  .chart { display:flex; align-items:flex-end; gap:2px; height:150px; border-bottom:1px solid var(--line); padding-top:8px; }
+  .chart button { flex:1 1 0; min-width:0; height:100%; background:none; border:0; padding:0; display:flex; align-items:flex-end; }
+  .chart i { display:block; width:100%; background:var(--moss); border-radius:4px 4px 0 0; min-height:1px; }
+  .chart button:hover i, .chart button[aria-pressed=true] i { background:var(--ink); }
+  .chart button.zero i { background:var(--line); }
+  .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--clay); margin-top:4px; }
+  .pick { font-size:13px; color:var(--sumi); min-height:1.6em; margin-top:6px; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:8px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; padding-left:12px; width:5.5em; }
+  td .bar { height:4px; background:var(--cloud); border-radius:2px; margin-top:5px; overflow:hidden; }
+  td .bar span { display:block; height:100%; background:var(--moss); border-radius:2px; }
+  td.name { word-break:break-all; }
+  .empty { color:var(--clay); font-size:13px; }
+  .foot { margin-top:22px; font-size:12px; color:var(--clay); }
+  .foot p { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">Letoa</p>
+    <p class="sub">お店の中だけで見るページ</p>
+    <h1>ホームページの見られた数</h1>
+    <p class="note">どのページが見られたか、どこから来たか、予約やLINEのボタンが押された回数がわかります。</p>
+  </header>
+
+  <form id="login" class="card" hidden>
+    <label for="pass">合言葉</label>
+    <input id="pass" type="password" autocomplete="current-password" required />
+    <label class="check"><input id="remember" type="checkbox" checked /> この端末で覚えておく</label>
+    <button class="btn" type="submit">見る</button>
+    <p id="err" class="err" role="alert"></p>
+  </form>
+
+  <main id="main" hidden>
+    <div class="range" role="group" aria-label="期間">
+      <button type="button" data-days="7">7日</button>
+      <button type="button" data-days="30">30日</button>
+      <button type="button" data-days="90">90日</button>
+    </div>
+    <p id="msg" class="note" style="margin-top:10px"></p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card">
+      <h2>1日ごとの見られた回数</h2>
+      <div class="chart" id="chart"></div>
+      <div class="axis"><span id="ax0"></span><span id="ax1"></span></div>
+      <p class="pick" id="pick">棒をタップすると、その日の数が出ます</p>
+    </section>
+
+    <section class="card">
+      <h2>よく見られたページ</h2>
+      <table id="pages"></table>
+    </section>
+
+    <section class="card">
+      <h2>どこから来たか</h2>
+      <table id="refs"></table>
+      <p class="note" style="margin:10px 0 0">「直接・アプリから」は、URLを打った・ブックマーク・LINEやインスタのアプリの中から開いた、などです（どこから来たか、わからないもの）。</p>
+    </section>
+
+    <section class="card">
+      <h2>予約ボタン（ホットペッパー）が押されたページ</h2>
+      <table id="hpb"></table>
+    </section>
+
+    <section class="card">
+      <h2>LINEのボタンが押されたページ</h2>
+      <table id="line"></table>
+    </section>
+
+    <div class="foot">
+      <label class="check"><input id="nocount" type="checkbox" /> この端末で見たぶんは数えない（お店の人の端末向け）</label>
+      <p id="first"></p>
+      <p>クッキーやIPアドレスは使っていません。同じ人が何回か見ると、そのぶん数えます。「訪問」は、ページを開いてからタブを閉じるまでを1回とした、だいたいの数です。</p>
+      <button type="button" class="btn light" id="logout">この端末の合言葉を消す</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var PASS = "letoa_stats_pass", NOCOUNT = "letoa_nocount";
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var put = function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  var pass = get(PASS) || "", days = 30, names = {}, last = null;
+  var KIND = { hpb: "ホットペッパー（予約）", line: "LINE", instagram: "Instagram", base: "BASE（オンラインショップ）", tel: "電話", map: "地図", mail: "メール", out: "ほかのサイト" };
+  var PAGE = { "/": "トップ", "/blog/": "ブログ一覧", "/recruit/": "求人", "/stylist/saito/": "斎藤さんの紹介", "/stylist/saito/blog/": "斎藤さんのブログ一覧", "/other": "そのほか" };
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var fmt = function (n) { return Number(n || 0).toLocaleString("ja-JP"); };
+  var md = function (d) { var p = d.split("-"); var w = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); return (+p[1]) + "/" + (+p[2]) + "（" + WD[w] + "）"; };
+
+  function pageName(p) {
+    if (PAGE[p]) return PAGE[p];
+    if (names[p]) return names[p];
+    var m = p.match(/^\/blog\/([^/]+)\/$/); if (m) return "ブログ：" + m[1];
+    m = p.match(/^\/stylist\/saito\/blog\/([^/]+)\/$/); if (m) return "斎藤さんのブログ：" + m[1];
+    return p;
+  }
+  function refName(h) {
+    if (h === "-") return "直接・アプリから";
+    if (/(^|\.)google\./.test(h)) return "Google（検索・地図）";
+    if (/(^|\.)yahoo\./.test(h)) return "Yahoo!";
+    if (/(^|\.)bing\.com$/.test(h)) return "Bing";
+    if (/instagram\.com$/.test(h)) return "Instagram";
+    if (/facebook\.com$/.test(h)) return "Facebook";
+    if (/hotpepper\.jp$/.test(h)) return "ホットペッパー";
+    if (/(^|\.)line\.me$|(^|\.)lin\.ee$/.test(h)) return "LINE";
+    if (/base\.shop$/.test(h)) return "BASE";
+    if (/(^|\.)t\.co$|(^|\.)x\.com$|twitter\.com$/.test(h)) return "X（旧Twitter）";
+    return h;
+  }
+  function table(el, rows, empty) {
+    rows.sort(function (a, b) { return b[1] - a[1]; });
+    rows = rows.slice(0, 15);
+    if (!rows.length) { el.innerHTML = '<tr><td class="empty">' + empty + "</td></tr>"; return; }
+    var max = rows[0][1] || 1;
+    el.innerHTML = rows.map(function (r) {
+      return '<tr><td class="name">' + esc(r[0]) + '<div class="bar"><span style="width:' + Math.max(2, Math.round(r[1] / max * 100)) + '%"></span></div></td><td class="n">' + fmt(r[1]) + " 回</td></tr>";
+    }).join("");
+  }
+  function merge(obj, nameOf) {
+    var m = {};
+    Object.keys(obj || {}).forEach(function (k) { var n = nameOf(k); m[n] = (m[n] || 0) + obj[k]; });
+    return Object.keys(m).map(function (k) { return [k, m[k]]; });
+  }
+
+  function render(d) {
+    last = d;
+    var c = d.clicks || {};
+    var tiles = [["見られた回数", d.views, "回", true], ["訪問（だいたい）", d.visits, "回"], ["予約ボタン（ホットペッパー）", c.hpb, "回", true], ["LINEのボタン", c.line, "回"], ["Instagramのボタン", c.instagram, "回"], ["BASEのボタン", c.base, "回"]];
+    $("#tiles").innerHTML = tiles.map(function (t) { return '<div class="tile' + (t[3] ? " main" : "") + '"><div class="k">' + t[0] + '</div><div class="v">' + fmt(t[1]) + '<span class="u">' + t[2] + "</span></div></div>"; }).join("");
+    var max = Math.max.apply(null, d.daily.map(function (x) { return x.v; }).concat([1]));
+    $("#chart").innerHTML = d.daily.map(function (x, i) {
+      return '<button type="button" data-i="' + i + '" class="' + (x.v ? "" : "zero") + '" aria-label="' + md(x.d) + " " + x.v + '回" title="' + md(x.d) + " " + x.v + '回"><i style="height:' + (x.v ? Math.max(3, Math.round(x.v / max * 100)) : 1) + '%"></i></button>';
+    }).join("");
+    $("#ax0").textContent = md(d.daily[0].d); $("#ax1").textContent = md(d.daily[d.daily.length - 1].d);
+    $("#pick").textContent = "棒をタップすると、その日の数が出ます";
+    table($("#pages"), merge(d.pages, pageName), "まだありません");
+    table($("#refs"), merge(d.refs, refName), "まだありません");
+    table($("#hpb"), merge((d.clickPages || {}).hpb, pageName), "まだ押されていません");
+    table($("#line"), merge((d.clickPages || {}).line, pageName), "まだ押されていません");
+    $("#first").textContent = d.first ? "この期間でいちばん古い記録：" + md(d.first) : "この期間の記録はまだありません。";
+    $("#msg").textContent = "";
+  }
+
+  $("#chart").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || !last) return;
+    var x = last.daily[+b.dataset.i];
+    [].forEach.call(document.querySelectorAll("#chart button"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    $("#pick").textContent = md(x.d) + "　見られた " + x.v + " 回・訪問 " + x.s + " 回";
+  });
+
+  function loadNames() {
+    fetch("/blog/").then(function (r) { return r.text(); }).then(function (h) {
+      var doc = new DOMParser().parseFromString(h, "text/html");
+      [].forEach.call(doc.querySelectorAll('a[href^="/blog/"]'), function (a) {
+        var t = a.querySelector("h2, h3"); var href = a.getAttribute("href");
+        if (t && /^\/blog\/[^/]+\/$/.test(href)) names[href] = "ブログ：" + t.textContent.trim();
+      });
+      if (last) render(last);
+    }).catch(function () {});
+    fetch("/api/saito/posts").then(function (r) { return r.json(); }).then(function (j) {
+      (j.posts || []).forEach(function (p) { if (p && p.id) names["/stylist/saito/blog/" + p.id + "/"] = "斎藤さんのブログ：" + (p.title || p.id); });
+      if (last) render(last);
+    }).catch(function () {});
+  }
+
+  function showLogin(msg) { $("#main").hidden = true; $("#login").hidden = false; $("#err").textContent = msg || ""; $("#pass").focus(); }
+  function load() {
+    $("#msg").textContent = "読み込み中…";
+    [].forEach.call(document.querySelectorAll(".range button"), function (b) { b.setAttribute("aria-pressed", +b.dataset.days === days ? "true" : "false"); });
+    fetch("/api/stats", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pass: pass, days: days }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) { if (x.status === 401) put(PASS, null); showLogin(x.j.error || "読み込めませんでした（" + x.status + "）"); return; }
+        $("#login").hidden = true; $("#main").hidden = false;
+        if (get(NOCOUNT) == null) put(NOCOUNT, "1");      // はじめて見た端末は、数えないようにしておく（下のチェックで戻せる）
+        $("#nocount").checked = get(NOCOUNT) === "1";
+        render(x.j);
+      })
+      .catch(function () { showLogin("つながりませんでした。少し待って、もう一度どうぞ"); });
+  }
+
+  $("#login").addEventListener("submit", function (e) {
+    e.preventDefault();
+    pass = $("#pass").value;
+    put(PASS, $("#remember").checked ? pass : null);
+    load();
+  });
+  [].forEach.call(document.querySelectorAll(".range button"), function (b) {
+    b.addEventListener("click", function () { days = +b.dataset.days; load(); });
+  });
+  $("#nocount").addEventListener("change", function () { put(NOCOUNT, this.checked ? "1" : "0"); });
+  $("#logout").addEventListener("click", function () { put(PASS, null); pass = ""; $("#pass").value = ""; showLogin("この端末の合言葉を消しました"); });
+
+  loadNames();
+  if (pass) load(); else showLogin();
+})();
+</script>
+</body>
+</html>
