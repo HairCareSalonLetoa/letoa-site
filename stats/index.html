@@ -90,6 +90,12 @@
     </section>
 
     <section class="card">
+      <h2>月ごとの記録</h2>
+      <table id="monthly"></table>
+      <p class="note" style="margin:10px 0 0">数え始めた月からずっと残る記録です。今月ぶんは今日までの合計で、これからも増えていきます。</p>
+    </section>
+
+    <section class="card">
       <h2>よく見られたページ</h2>
       <table id="pages"></table>
     </section>
@@ -177,6 +183,16 @@
     $("#chart").innerHTML = d.daily.map(function (x, i) {
       return '<button type="button" data-i="' + i + '" class="' + (x.v ? "" : "zero") + '" aria-label="' + md(x.d) + " " + x.v + '回" title="' + md(x.d) + " " + x.v + '回"><i style="height:' + (x.v ? Math.max(3, Math.round(x.v / max * 100)) : 1) + '%"></i></button>';
     }).join("");
+    var mo = $("#monthly");
+    if (mo) {
+      var mrows = d.monthly || [];
+      mo.innerHTML = mrows.length ? mrows.map(function (x) {
+        var p = x.m.split("-");
+        var sub = "訪問 " + fmt(x.s) + " 回";
+        if (x.clicks) sub += "・ボタンが押された " + fmt(x.clicks) + " 回";
+        return '<tr><td class="name">' + (+p[0]) + "年" + (+p[1]) + '月<div class="note">' + sub + '</div></td><td class="n">' + fmt(x.v) + " 回</td></tr>";
+      }).join("") : '<tr><td class="empty">まだありません</td></tr>';
+    }
     $("#ax0").textContent = md(d.daily[0].d); $("#ax1").textContent = md(d.daily[d.daily.length - 1].d);
     $("#pick").textContent = "棒をタップすると、その日の数が出ます";
     table($("#pages"), merge(d.pages, pageName), "まだありません");

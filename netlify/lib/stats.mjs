@@ -96,7 +96,49 @@ export async function report(s, days) {
       for (const [p, n] of Object.entries(pages)) { add(out.clicks, k, n); add(out.clickPages[k], p, n); }
     }
   });
+  out.monthly = await monthly(s);
   return out;
+}
+
+// 月ごとの合計（数え始めた月からずっと）。90日の上限は受けない。
+// 固めた日ごとのまとめ（s/{日付}）を月単位で読むので、生の印は数え直さない。
+// まとめがまだ無い古い日は daySum がその場で作り、今月ぶんは今日・昨日も含めて合算する。
+export async function monthly(s) {
+  const todayD = day();
+  const { blobs } = await s.list({ prefix: "s/" });
+  const frozen = blobs.map((b) => b.key.slice(2)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  // いちばん古い日を探す。まとめのある日より前（まとめが無いときは今日より前）は、
+  // 生の印が残っている日がないか、少しだけさかのぼって確かめる
+  let first = frozen.length ? frozen[0] : null;
+  const cursor = Date.parse(first || todayD);
+  let empty = 0;
+  for (let back = 1; back <= 62 && empty <= 31; back++) {
+    const d = day(cursor - back * 86400_000);
+    const ev = await s.list({ prefix: `e/${d}/` });
+    if (ev.blobs.length) { first = d; empty = 0; } else empty++;
+  }
+  if (!first) return [];
+  const dates = [];
+  for (let t = Date.parse(first); dates.length <= 4000; t += 86400_000) {
+    const d = day(t);
+    dates.push(d);
+    if (d === todayD) break;
+  }
+  if (dates[dates.length - 1] !== todayD) return [];
+  const sums = [];
+  for (let i = 0; i < dates.length; i += 10) {
+    const chunk = dates.slice(i, i + 10);
+    sums.push(...(await Promise.all(chunk.map((d) => daySum(s, d, (Date.parse(todayD) - Date.parse(d)) / 86400_000 >= 2)))));
+  }
+  const byMonth = {};
+  dates.forEach((d, i) => {
+    const sum = sums[i], m = d.slice(0, 7);
+    const e = byMonth[m] || (byMonth[m] = { m, v: 0, s: 0, clicks: 0, c: {} });
+    e.v += Object.values(sum.v).reduce((a, b) => a + b, 0);
+    e.s += sum.s;
+    for (const [k, pages] of Object.entries(sum.c)) for (const n of Object.values(pages)) { e.clicks += n; add(e.c, k, n); }
+  });
+  return Object.values(byMonth).sort((a, b) => (a.m < b.m ? 1 : -1));
 }
 
 // 数を見る合言葉。まちがいは「つないできた人ごと」に数える（数えるのはこの関数の中だけで、IPは名前を変えて置く）
