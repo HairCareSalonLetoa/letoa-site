@@ -114,12 +114,12 @@ export async function report(s, days) {
 }
 
 // 月ごとの合計（数え始めた月からずっと）。90日の上限は受けない。
-// 固めた日ごとのまとめ（s/{日付}）を月単位で読むので、生の印は数え直さない。
+// 固めた日ごとのまとめ（s2/{日付}。11/30 より前は s/{日付}）を月単位で読むので、生の印は数え直さない。
 // まとめがまだ無い古い日は daySum がその場で作り、今月ぶんは今日・昨日も含めて合算する。
 export async function monthly(s) {
   const todayD = day();
-  const { blobs } = await s.list({ prefix: "s/" });
-  const frozen = blobs.map((b) => b.key.slice(2)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  const blobs = [...(await s.list({ prefix: "s/" })).blobs, ...(await s.list({ prefix: "s2/" })).blobs];
+  const frozen = blobs.map((b) => b.key.replace(/^s2?\//, "")).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
   // いちばん古い日を探す。まとめのある日より前（まとめが無いときは今日より前）は、
   // 生の印が残っている日がないか、少しだけさかのぼって確かめる
   let first = frozen.length ? frozen[0] : null;
@@ -151,7 +151,7 @@ export async function monthly(s) {
     e.s += sum.s;
     for (const [k, pages] of Object.entries(sum.c)) for (const n of Object.values(pages)) { e.clicks += n; add(e.c, k, n); }
   });
-  return Object.values(byMonth).sort((a, b) => (a.m < b.m ? 1 : -1));
+  return Object.values(byMonth).filter((e) => e.v || e.s || e.clicks).sort((a, b) => (a.m < b.m ? 1 : -1));      // 数がゼロの月は出さない
 }
 
 // 数を見る合言葉。まちがいは「つないできた人ごと」に数える（数えるのはこの関数の中だけで、IPは名前を変えて置く）
