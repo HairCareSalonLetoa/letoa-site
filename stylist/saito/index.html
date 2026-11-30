@@ -65,6 +65,9 @@
     「もちの良さ」で<br>選ばれるカット。
   </h1>
   <p class="font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-10">透明感カラーとヘッドスパも、<br class="md:hidden">お任せください。</p>
+  <ul class="sp-tags" aria-label="得意なこと">
+    <li>カット（ショート・ボブ）</li><li>透明感・血色カラー</li><li>ヘッドスパ</li>
+  </ul>
   <!-- 写真: 新しく撮ったら、この下の div の先頭に <img src="/images/saito.webp" alt="スタイリスト 斎藤 大貴" class="w-20 h-24 object-cover rounded-sm shrink-0" /> を入れる -->
   <div class="sp-name">
     <div>
@@ -72,11 +75,14 @@
       <p class="text-xs text-clay tracking-[0.08em] mt-1">スタイリスト ／ 2027年4月から HairCare Salon Letoa で担当します</p>
     </div>
   </div>
+  <nav class="sp-toc" aria-label="このページの中">
+    <a href="#greet">ごあいさつ</a><a href="#skills">得意なこと</a><a href="#first">初めての方へ</a><a href="#story">ストーリー</a><a href="#letoa">お店のこと</a><a href="#regular">ご予約について</a>
+  </nav>
  </div>
 </section>
 
 <!-- ごあいさつ -->
-<section class="sp-band sp-rice">
+<section id="greet" class="sp-band sp-rice">
   <div class="sp-in">
     <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-6">ごあいさつ</p>
     <div class="lead text-sumi text-[15px] md:text-base">
@@ -90,21 +96,8 @@
   </div>
 </section>
 
-<!-- 斎藤さんのブログ（最新2件。ぜんぶは /stylist/saito/blog/。下の「書く」箱から合言葉を入れて投稿すると、すぐ出る） -->
-<section id="posts" class="sp-band sp-cloud">
-  <div class="sp-in">
-    <div class="flex items-center justify-between gap-4 mb-7">
-      <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em]">ブログ</p>
-      <a id="saito-all" href="/stylist/saito/blog/" class="inline-flex items-center gap-2 text-xs tracking-[0.1em] text-clay hover:text-ink transition-colors" hidden>すべて見る <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
-    </div>
-    <p id="saito-empty" class="text-sm text-sumi" hidden>ブログは、ただいま準備中です。</p>
-    <div id="saito-cards" data-limit="2" class="grid md:grid-cols-2 gap-7 md:gap-9"></div>
-    <div id="saito-writer"></div>
-  </div>
-</section>
-
 <!-- 得意なこと -->
-<section class="sp-band sp-rice">
+<section id="skills" class="sp-band sp-cloud">
   <div class="sp-in">
     <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-7">得意なこと</p>
     <div class="space-y-4">
@@ -129,7 +122,7 @@
 </section>
 
 <!-- 髪質改善のこと（2026-11-27 ボブの頼み。斎藤さんの答え①「売りにするより、こんなのも出来ますよ」に合わせて、得意なことには入れず「も極めたい」の形） -->
-<section class="sp-band sp-dark">
+<section id="care" class="sp-band sp-dark">
   <div class="sp-in">
     <p class="text-[11px] tracking-widejp text-clay mb-4">HAIR CARE ・ 髪質改善のこと</p>
     <p class="font-mincho text-ink text-xl md:text-2xl leading-[1.8] mb-7">カット・カラーに、<br>髪質改善とトリートメントを。</p>
@@ -143,7 +136,7 @@
 
 <!-- こんな方に（斎藤さんの質問シートの答え ②③ から。「特に30〜40代の女性…」と「髪質改善」は 2026-11-27 にボブが足した。
      並びは Museクロエの案（11/27）: 中心のお客様（大人の女性・カットカラー・髪のお悩み）を先に、年代の幅・男性・お子さん連れはあとに -->
-<section class="sp-band sp-sage">
+<section id="for" class="sp-band sp-sage">
   <div class="sp-in">
     <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-7">こんな方に、来てほしいです</p>
     <ul class="saito-for">
@@ -158,8 +151,21 @@
   </div>
 </section>
 
+<!-- 初めての方へ（2026-11-30 ボブ「斎藤さんのページブラッシュアップして」。所要時間は決まったら足す。お子さん連れ・最初から最後まではトップにも書いてあるお店の方針） -->
+<section id="first" class="sp-band sp-cloud">
+  <div class="sp-in">
+    <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-7">初めての方へ</p>
+    <ol class="sp-steps">
+      <li><span class="sp-num">1</span><p><span class="block text-ink font-medium mb-1">はじめに、お話から</span>髪のお悩みや、ふだんのお手入れのことを伺ってから、今の髪に合うメニューをご提案します。</p></li>
+      <li><span class="sp-num">2</span><p><span class="block text-ink font-medium mb-1">無理におすすめしません</span>ご提案はしますが、決めるのはお客様です。次のご予約のお声がけもしていません。</p></li>
+      <li><span class="sp-num">3</span><p><span class="block text-ink font-medium mb-1">最初から最後まで、斎藤が</span>完全マンツーマンなので、途中で担当が変わることはありません。時間いっぱい、ゆっくり過ごしていただけます。</p></li>
+      <li><span class="sp-num">4</span><p><span class="block text-ink font-medium mb-1">お車でも、お子さん連れでも</span>DEKKY401の駐車場（1,200台・無料）が使えます。お子さん連れの方も、気軽にお越しください。</p></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ストーリー（斎藤さんの質問シートの答え ④⑤⑥⑦ から。トップの五十嵐のストーリーと同じ形） -->
-<section class="sp-band sp-rice">
+<section id="story" class="sp-band sp-rice">
   <div class="sp-in">
     <p class="text-[11px] tracking-widejp text-clay mb-4">STORY</p>
     <p class="font-mincho text-ink text-xl md:text-2xl leading-[1.8] mb-9">「ありがとう」に、<br>背中を押されてきた。</p>
@@ -216,7 +222,7 @@
 </section>
 
 <!-- プロフィール -->
-<section class="sp-band sp-cloud">
+<section id="profile" class="sp-band sp-cloud">
   <div class="sp-in">
     <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-6">プロフィール</p>
     <table class="w-full cond">
@@ -258,8 +264,21 @@
   </div>
 </section>
 
+<!-- 斎藤さんのブログ（最新2件。ぜんぶは /stylist/saito/blog/。下の「書く」箱から合言葉を入れて投稿すると、すぐ出る） -->
+<section id="posts" class="sp-band sp-rice">
+  <div class="sp-in">
+    <div class="flex items-center justify-between gap-4 mb-7">
+      <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em]">ブログ</p>
+      <a id="saito-all" href="/stylist/saito/blog/" class="inline-flex items-center gap-2 text-xs tracking-[0.1em] text-clay hover:text-ink transition-colors" hidden>すべて見る <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+    </div>
+    <p id="saito-empty" class="text-sm text-sumi" hidden>ブログは、4月に向けて準備しています。お店の日々のことは、<a href="/blog/" class="ul-soft text-ink">Letoaのブログ</a>でも読めます。</p>
+    <div id="saito-cards" data-limit="2" class="grid md:grid-cols-2 gap-7 md:gap-9"></div>
+    <div id="saito-writer"></div>
+  </div>
+</section>
+
 <!-- Letoa について（このページから Letoa へだけ行ける） -->
-<section id="letoa" class="sp-band sp-rice">
+<section id="letoa" class="sp-band sp-cloud">
   <div class="sp-in">
     <p class="text-[11px] tracking-widejp text-clay mb-4">ABOUT ・ お店のこと</p>
     <p class="font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-6">HairCare Salon Letoa（レトア）</p>
@@ -286,6 +305,18 @@
         </tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<!-- いつも指名してくださっている方へ（前のお店の名前は出さない。予約の開始日が決まったら書き足す） -->
+<section id="regular" class="sp-band sp-sage">
+  <div class="sp-in">
+    <p class="sp-h font-mincho text-ink text-lg md:text-xl tracking-[0.06em] mb-7">いつも斎藤を指名してくださっている方へ</p>
+    <ul class="saito-for">
+      <li><i class="fa-solid fa-check"></i>2027年4月から、ホットペッパービューティーでご予約を受け付けます。受付を始める日が決まったら、このページでお知らせします。</li>
+      <li><i class="fa-solid fa-check"></i>いつものカットやカラーのこと、気になっていることは、ご予約のときや当日に、そのままお話しください。</li>
+      <li><i class="fa-solid fa-check"></i>いつものメニューに、トリートメントを組み合わせることもできます（ご希望のときだけ）。</li>
+    </ul>
   </div>
 </section>
 
