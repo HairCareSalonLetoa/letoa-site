@@ -163,6 +163,7 @@ section[id] { scroll-margin-top:72px; }
 .sp-gallery figure { margin:0; }
 .sp-gallery img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:4px; background:#f1efe7; box-shadow:0 8px 22px -18px rgba(51,53,47,.45); }
 .sp-gallery figcaption { font-size:12px; letter-spacing:.06em; color:#6f7861; margin-top:8px; line-height:1.6; }
+.sp-gallery figcaption .sp-nb { display:inline-block; }  /* 長い説明は、言葉の切れ目で折り返す */
 .sp-gallery-note { font-size:12px; color:#9c8f7a; margin-top:22px; line-height:1.8; }
 /* いちばん上：3枚の写真の帯 */
 .sp-strip { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 26px; }
