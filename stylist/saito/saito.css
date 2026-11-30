@@ -164,6 +164,12 @@ section[id] { scroll-margin-top:72px; }
 .sp-gallery img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:4px; background:#f1efe7; box-shadow:0 8px 22px -18px rgba(51,53,47,.45); }
 .sp-gallery figcaption { font-size:12px; letter-spacing:.06em; color:#6f7861; margin-top:8px; line-height:1.6; }
 .sp-gallery figcaption .sp-nb { display:inline-block; }  /* 長い説明は、言葉の切れ目で折り返す */
+/* レディース／メンズの小見出し（2026-11-30） */
+.sp-gh { display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.14em; color:#33352f; margin:0 0 14px; }
+.sp-gh::before { content:""; width:16px; height:1px; background:#6f7861; flex-shrink:0; }
+.sp-gh-next { margin-top:40px; }
+/* スマホの2列で1枚だけ余ったら、まん中に置く */
+@media (max-width: 767px) { .sp-gallery figure:last-child:nth-child(odd) { grid-column:1 / -1; justify-self:center; width:calc(50% - 6px); } }
 .sp-gallery-note { font-size:12px; color:#9c8f7a; margin-top:22px; line-height:1.8; }
 /* いちばん上：3枚の写真の帯 */
 .sp-strip { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 26px; }
