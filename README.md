@@ -21,3 +21,4 @@ npx tailwindcss@3.4.17 -i assets/tailwind.src.css -o assets/tailwind.css --minif
 各ページの `</body>` の前に `<script src="/assets/count.js" defer></script>` を置いています。新しいページや記事にも、同じ1行を入れてください。
 数えるのは「見たページ・来る前のサイトの名前・押したボタンの種類（ホットペッパー・LINE など）」だけで、クッキーや IP アドレスは使いません。
 受け取るのは `netlify/functions/stats-hit.mjs`（保存先は Netlify Blobs の「letoa-stats」）、数を見るページは `/stats/`（合言葉は Netlify の環境変数 `STATS_PASSCODE`）。
+配るリンク（Googleマップ・メール・Instagram など）には、最後に `?from=印` を付けると、入口ごとに数えられます（印は英小文字・数字・ハイフンで16文字まで。例：`?from=gbp`、`?from=mail`、`?from=insta`）。印は読んだあと、見ている人の URL からは消えます。

@@ -101,9 +101,15 @@
     </section>
 
     <section class="card">
-      <h2>どこから来たか</h2>
+      <h2>どこから来たか（訪問ごと）</h2>
       <table id="refs"></table>
-      <p class="note" style="margin:10px 0 0">「直接・アプリから」は、URLを打った・ブックマーク・LINEやインスタのアプリの中から開いた、などです（どこから来たか、わからないもの）。</p>
+      <p class="note" style="margin:10px 0 0">「直接・アプリから」は、URLを打った・ブックマーク・LINEやインスタのアプリの中から開いた、などです（どこから来たか、わからないもの）。印の付いたリンクから来た人は「（印）」で出ます。</p>
+    </section>
+
+    <section class="card">
+      <h2>入口の印ごとの、予約ボタン（ホットペッパー）</h2>
+      <table id="fromhpb"></table>
+      <p class="note" style="margin:10px 0 0">配るリンクの最後に「?from=印」を付けると、その入口から来た人が予約ボタンを押した数が出ます。<br />印：gbp（Googleマップ）・mail（メール）・insta（Instagram）・line（LINE）・note（note）・qr（QRコード）<br />例：https://hair-care-salon-letoa.hair/?from=gbp</p>
     </section>
 
     <section class="card">
@@ -135,6 +141,8 @@
   var KIND = { hpb: "ホットペッパー（予約）", line: "LINE", instagram: "Instagram", base: "BASE（オンラインショップ）", tel: "電話", map: "地図", mail: "メール", out: "ほかのサイト" };
   var PAGE = { "/": "トップ", "/blog/": "ブログ一覧", "/recruit/": "求人", "/stylist/saito/": "斎藤さんの紹介", "/stylist/saito/blog/": "斎藤さんのブログ一覧", "/other": "そのほか" };
   var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  var FROM = { gbp: "Googleマップ", mail: "メール", insta: "Instagram", line: "LINE", note: "note", qr: "QRコード", hpb: "ホットペッパー" };
+  var fromName = function (f) { return (FROM[f] || f) + "（印）"; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var fmt = function (n) { return Number(n || 0).toLocaleString("ja-JP"); };
   var md = function (d) { var p = d.split("-"); var w = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); return (+p[1]) + "/" + (+p[2]) + "（" + WD[w] + "）"; };
@@ -148,6 +156,7 @@
   }
   function refName(h) {
     if (h === "-") return "直接・アプリから";
+    if (h.charAt(0) === "@") return fromName(h.slice(1));
     if (/(^|\.)google\./.test(h)) return "Google（検索・地図）";
     if (/(^|\.)yahoo\./.test(h)) return "Yahoo!";
     if (/(^|\.)bing\.com$/.test(h)) return "Bing";
@@ -197,6 +206,7 @@
     $("#pick").textContent = "棒をタップすると、その日の数が出ます";
     table($("#pages"), merge(d.pages, pageName), "まだありません");
     table($("#refs"), merge(d.refs, refName), "まだありません");
+    table($("#fromhpb"), Object.keys(d.fromClicks || {}).map(function (f) { return [fromName(f), (d.fromClicks[f] || {}).hpb || 0]; }).filter(function (r) { return r[1] > 0; }), "まだありません");
     table($("#hpb"), merge((d.clickPages || {}).hpb, pageName), "まだ押されていません");
     table($("#line"), merge((d.clickPages || {}).line, pageName), "まだ押されていません");
     $("#first").textContent = d.first ? "この期間でいちばん古い記録：" + md(d.first) : "この期間の記録はまだありません。";

@@ -1,5 +1,5 @@
 /* ホームページの「見られた数」を数える。
-   送るのは「見たページ・来る前のサイトの名前・押したボタンの種類」だけ。クッキーは使わず、個人は特定しない。
+   送るのは「見たページ・来る前のサイトの名前・入口の印・押したボタンの種類」だけ。クッキーは使わず、個人は特定しない。
    /stats/ で「この端末で見たぶんは数えない」にした端末では、何も送らない。 */
 (function () {
   try {
@@ -15,7 +15,18 @@
   try { var r = new URL(document.referrer); if (r.hostname !== location.hostname) ref = r.hostname; } catch (e) {}
   var n = 0;
   try { if (!sessionStorage.getItem("letoa_s")) { sessionStorage.setItem("letoa_s", "1"); n = 1; } } catch (e) {}
-  send({ t: "v", p: location.pathname, r: ref, n: n });
+  // 入口の印：配るリンクの最後に「?from=gbp」などを付けると、その入口から来たと分かる。印は読んだあと URL から消す
+  var f = "";
+  try {
+    var q = new URLSearchParams(location.search), t = (q.get("from") || "").toLowerCase();
+    if (/^[a-z0-9-]{1,16}$/.test(t)) { f = t; try { sessionStorage.setItem("letoa_f", t); } catch (e) {} }
+    if (q.has("from") && history.replaceState) {
+      q.delete("from"); var rest = q.toString();
+      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    }
+  } catch (e) {}
+  if (!f) { try { f = sessionStorage.getItem("letoa_f") || ""; } catch (e) {} }
+  send({ t: "v", p: location.pathname, r: ref, n: n, f: f });
 
   function kind(a) {
     var h = a.getAttribute("href") || "";
@@ -35,6 +46,6 @@
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var k = kind(a);
-    if (k) send({ t: "c", p: location.pathname, k: k });
+    if (k) send({ t: "c", p: location.pathname, k: k, f: f });
   }, true);
 })();

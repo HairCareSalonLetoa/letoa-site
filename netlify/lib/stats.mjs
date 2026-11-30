@@ -9,6 +9,7 @@ export const CLICKS = ["hpb", "line", "instagram", "base", "tel", "map", "mail",
 export const SITE = "hair-care-salon-letoa.hair";
 const PATH = /^\/[A-Za-z0-9_\-./]{0,120}$/;
 const HOST = /^[a-z0-9][a-z0-9.-]{0,79}$/;
+const FROM = /^[a-z0-9-]{1,16}$/;      // 入口の印（?from=gbp など）
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|node-fetch|go-http/i;
 
 export async function store() {
@@ -44,18 +45,22 @@ export function cleanPath(p) {
   return p;
 }
 
+const cleanFrom = (f) => { f = String(f || "").toLowerCase(); return FROM.test(f) ? f : ""; };
+
 function cleanHost(h) {
   h = String(h || "").toLowerCase().replace(/^www\./, "");
   return HOST.test(h) && h !== SITE ? h : "-";
 }
 
 // 1回ぶんを、小さな印として置く（中身は空。名前に「種類・ページ・来た先・押したボタン」を入れる）
+// 入口の印があれば、来た先の代わりに「@印」を置く。ボタンのときは4つ目に印を置く
 export async function record(s, b) {
   if (!b || typeof b !== "object") return false;
   const p = cleanPath(b.p);
   let key;
-  if (b.t === "v") key = `v~${p}~${cleanHost(b.r)}~${b.n ? 1 : 0}`;
-  else if (b.t === "c" && CLICKS.includes(b.k)) key = `c~${p}~${b.k}~0`;
+  const f = cleanFrom(b.f);
+  if (b.t === "v") key = `v~${p}~${f ? "@" + f : cleanHost(b.r)}~${b.n ? 1 : 0}`;
+  else if (b.t === "c" && CLICKS.includes(b.k)) key = `c~${p}~${b.k}~${f || 0}`;
   else return false;
   await s.set(`e/${day()}/${key}~${Date.now().toString(36)}${crypto.randomBytes(3).toString("hex")}`, "1");
   return true;
@@ -64,16 +69,20 @@ export async function record(s, b) {
 const add = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
 async function daySum(s, d, freeze) {
-  if (freeze) { const got = await s.get("s/" + d, { type: "json" }); if (got) return got; }
+  const SUM = "s2/" + d;      // s2：「どこから来たか」を訪問ごとに数える形（11/30〜）。古い s/ のまとめは使わない
+  if (freeze) { const got = await s.get(SUM, { type: "json" }); if (got) return got; }
   const prefix = `e/${d}/`;
   const { blobs } = await s.list({ prefix });
-  const sum = { v: {}, s: 0, r: {}, c: {} };
+  const sum = { v: {}, s: 0, r: {}, c: {}, cf: {} };
   for (const { key } of blobs) {
     const [t, p, x, n] = key.slice(prefix.length).split("~");
-    if (t === "v") { add(sum.v, p); add(sum.r, x); if (n === "1") sum.s++; }
-    else if (t === "c") { sum.c[x] = sum.c[x] || {}; add(sum.c[x], p); }
+    if (t === "v") { add(sum.v, p); if (n === "1") { sum.s++; add(sum.r, x); } }      // 来た先は、訪問の最初の1ページだけ数える
+    else if (t === "c") {
+      sum.c[x] = sum.c[x] || {}; add(sum.c[x], p);
+      if (n && n !== "0") { sum.cf[n] = sum.cf[n] || {}; add(sum.cf[n], x); }      // 入口の印ごとの、押されたボタン
+    }
   }
-  if (freeze) await s.setJSON("s/" + d, sum);      // 2日より前の日は、まとめを1回作ったら、それを使う
+  if (freeze) await s.setJSON(SUM, sum);      // 2日より前の日は、まとめを1回作ったら、それを使う
   return sum;
 }
 
@@ -83,7 +92,7 @@ export async function report(s, days) {
   for (let i = days - 1; i >= 0; i--) list.push({ d: day(Date.now() - i * 86400_000), freeze: i >= 2 });
   const sums = [];
   for (let i = 0; i < list.length; i += 10) sums.push(...(await Promise.all(list.slice(i, i + 10).map((x) => daySum(s, x.d, x.freeze)))));
-  const out = { days, daily: [], pages: {}, refs: {}, clicks: {}, clickPages: {}, views: 0, visits: 0, first: null };
+  const out = { days, daily: [], pages: {}, refs: {}, clicks: {}, clickPages: {}, fromClicks: {}, views: 0, visits: 0, first: null };
   sums.forEach((sum, i) => {
     const v = Object.values(sum.v).reduce((a, b) => a + b, 0);
     out.daily.push({ d: list[i].d, v, s: sum.s });
@@ -94,6 +103,10 @@ export async function report(s, days) {
     for (const [k, pages] of Object.entries(sum.c)) {
       out.clickPages[k] = out.clickPages[k] || {};
       for (const [p, n] of Object.entries(pages)) { add(out.clicks, k, n); add(out.clickPages[k], p, n); }
+    }
+    for (const [f, kinds] of Object.entries(sum.cf || {})) {
+      out.fromClicks[f] = out.fromClicks[f] || {};
+      for (const [k, n] of Object.entries(kinds)) add(out.fromClicks[f], k, n);
     }
   });
   out.monthly = await monthly(s);
