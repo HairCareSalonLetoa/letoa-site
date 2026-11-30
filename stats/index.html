@@ -139,7 +139,7 @@
   var put = function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
   var pass = get(PASS) || "", days = 30, names = {}, last = null;
   var KIND = { hpb: "ホットペッパー（予約）", line: "LINE", instagram: "Instagram", base: "BASE（オンラインショップ）", tel: "電話", map: "地図", mail: "メール", out: "ほかのサイト" };
-  var PAGE = { "/": "トップ", "/blog/": "ブログ一覧", "/recruit/": "求人", "/stylist/saito/": "斎藤さんの紹介", "/stylist/saito/blog/": "斎藤さんのブログ一覧", "/other": "そのほか" };
+  var PAGE = { "/": "トップ", "/blog/": "ブログ一覧", "/recruit/": "求人", "/stylist/saito/": "齊藤さんの紹介", "/stylist/saito/blog/": "齊藤さんのブログ一覧", "/other": "そのほか" };
   var WD = ["日", "月", "火", "水", "木", "金", "土"];
   var FROM = { gbp: "Googleマップ", mail: "メール", insta: "Instagram", line: "LINE", note: "note", qr: "QRコード", hpb: "ホットペッパー" };
   var fromName = function (f) { return (FROM[f] || f) + "（印）"; };
@@ -151,7 +151,7 @@
     if (PAGE[p]) return PAGE[p];
     if (names[p]) return names[p];
     var m = p.match(/^\/blog\/([^/]+)\/$/); if (m) return "ブログ：" + m[1];
-    m = p.match(/^\/stylist\/saito\/blog\/([^/]+)\/$/); if (m) return "斎藤さんのブログ：" + m[1];
+    m = p.match(/^\/stylist\/saito\/blog\/([^/]+)\/$/); if (m) return "齊藤さんのブログ：" + m[1];
     return p;
   }
   function refName(h) {
@@ -230,7 +230,7 @@
       if (last) render(last);
     }).catch(function () {});
     fetch("/api/saito/posts").then(function (r) { return r.json(); }).then(function (j) {
-      (j.posts || []).forEach(function (p) { if (p && p.id) names["/stylist/saito/blog/" + p.id + "/"] = "斎藤さんのブログ：" + (p.title || p.id); });
+      (j.posts || []).forEach(function (p) { if (p && p.id) names["/stylist/saito/blog/" + p.id + "/"] = "齊藤さんのブログ：" + (p.title || p.id); });
       if (last) render(last);
     }).catch(function () {});
   }

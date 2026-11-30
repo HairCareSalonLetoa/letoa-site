@@ -1,7 +1,7 @@
 {
   "name": "letoa-site",
   "private": true,
-  "description": "HairCare Salon Letoa のホームページ。斎藤さんの投稿（netlify/functions）だけが部品を使う",
+  "description": "HairCare Salon Letoa のホームページ。齊藤さんの投稿（netlify/functions）だけが部品を使う",
   "dependencies": {
     "@netlify/blobs": "^8.1.0"
   }

@@ -1,4 +1,4 @@
-// 斎藤さんのブログの記事ページ（/stylist/saito/blog/<記事の id>/）。記事ごとに URL ができ、LINE などで送るとタイトルと写真が出る
+// 齊藤さんのブログの記事ページ（/stylist/saito/blog/<記事の id>/）。記事ごとに URL ができ、LINE などで送るとタイトルと写真が出る
 import { store, readPosts, esc, renderBody, plain, ymd, POST_ID } from "../lib/saito.mjs";
 
 const HPB_IMG = "https://imgbp.hotp.jp/CSP/IMG_SRC/32/92/B253073292/B253073292.jpg?impolicy=HPB_policy_default&w=1200&h=900";
@@ -90,7 +90,7 @@ export default async (req) => {
   const main = `
 <div class="mx-auto max-w-3xl px-6 md:px-8 pt-7">
   <p class="text-[11px] tracking-[0.06em] text-clay leading-relaxed">
-    <a href="/stylist/saito/" class="ul-soft">斎藤 大貴</a> <span class="text-haze mx-1.5">›</span>
+    <a href="/stylist/saito/" class="ul-soft">齊藤 大貴</a> <span class="text-haze mx-1.5">›</span>
     <a href="/stylist/saito/blog/" class="ul-soft">ブログ</a> <span class="text-haze mx-1.5">›</span>
     <span class="text-sumi">${esc(p.title)}</span>
   </p>
@@ -117,7 +117,7 @@ ${renderBody(p.text)}
   <div class="saito-author">
     <div>
       <p class="text-[11px] tracking-widejp text-clay mb-2">この記事を書いた人</p>
-      <p class="font-mincho text-lg text-ink">斎藤 大貴 <span class="name-en text-sm text-clay ml-1">Saito Hiroki</span></p>
+      <p class="font-mincho text-lg text-ink">齊藤 大貴 <span class="name-en text-sm text-clay ml-1">Saito Hiroki</span></p>
       <p class="text-xs text-clay tracking-[0.08em] mt-1">スタイリスト ／ 2027年4月から HairCare Salon Letoa で担当します</p>
     </div>
     <a href="/stylist/saito/" class="inline-flex items-center gap-2 text-xs tracking-[0.1em] text-clay hover:text-ink transition-colors">プロフィール <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
@@ -130,7 +130,7 @@ ${renderBody(p.text)}
 <div class="mx-auto max-w-3xl px-6 md:px-8 mt-12 text-center">
   <a href="/stylist/saito/blog/" class="inline-flex items-center gap-2 text-sm tracking-[0.1em] text-clay hover:text-ink transition-colors"><i class="fa-solid fa-arrow-left text-xs"></i> ブログ一覧へ</a>
 </div>`;
-  return html(page({ title: `${p.title}｜斎藤 大貴のブログ｜HairCare Salon Letoa`, desc: plain(p.text, 110), url, image: cover ? origin + img(cover) : HPB_IMG, main }));
+  return html(page({ title: `${p.title}｜齊藤 大貴のブログ｜HairCare Salon Letoa`, desc: plain(p.text, 110), url, image: cover ? origin + img(cover) : HPB_IMG, main }));
 };
 
 export const config = { path: "/stylist/saito/blog/*", preferStatic: true };

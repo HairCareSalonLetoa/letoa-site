@@ -1,4 +1,4 @@
-// 斎藤さんのブログ: GET で一覧（だれでも）、POST で 写真を送る・書く・直す・消す（合言葉が要る）
+// 齊藤さんのブログ: GET で一覧（だれでも）、POST で 写真を送る・書く・直す・消す（合言葉が要る）
 import { store, json, checkPass, readPosts, uploadImage, savePost, deletePost, CATS } from "../lib/saito.mjs";
 
 export default async (req, context) => {

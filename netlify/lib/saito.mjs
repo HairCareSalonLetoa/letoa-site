@@ -1,4 +1,4 @@
-// 斎藤さんのブログの共通部分（Netlify Functions から読む）
+// 齊藤さんのブログの共通部分（Netlify Functions から読む）
 // 保存先: Netlify Blobs の「saito-posts」（投稿のたびにサイトを作り直さない）
 // 合言葉: Netlify の環境変数 SAITO_POST_PASSCODE（コードには書かない）
 import crypto from "node:crypto";
@@ -23,7 +23,7 @@ const hash = (s) => crypto.createHash("sha256").update(String(s)).digest();
 const norm = (s) => String(s || "").normalize("NFKC").trim();      // 半角カナ・全角英数で打っても同じに扱う
 const newId = () => new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14) + "-" + crypto.randomBytes(3).toString("hex");
 
-// 合言葉のまちがいは「つないできた人ごと」に数える（ほかの人がまちがえても、斎藤さんは止まらない）
+// 合言葉のまちがいは「つないできた人ごと」に数える（ほかの人がまちがえても、齊藤さんは止まらない）
 export async function checkPass(s, pass, who = "") {
   const secret = norm(env("SAITO_POST_PASSCODE"));
   pass = norm(pass);

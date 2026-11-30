@@ -1,7 +1,7 @@
-// 斎藤さんのブログ（紹介ページ・ブログ一覧・記事ページで共通の動き）
+// 齊藤さんのブログ（紹介ページ・ブログ一覧・記事ページで共通の動き）
 //  - #saito-cards があれば記事のカードを出す（data-limit で数をしぼる。0 ならぜんぶ・カテゴリーで絞れる）
-//  - #saito-writer があれば「斎藤さん専用：ブログを書く」箱を出す（合言葉が要る）
-//  - #saito-article があれば、記事ページの「リンクをコピー」と、斎藤さんの端末なら「編集・消す」
+//  - #saito-writer があれば「齊藤さん専用：ブログを書く」箱を出す（合言葉が要る）
+//  - #saito-article があれば、記事ページの「リンクをコピー」と、齊藤さんの端末なら「編集・消す」
 (() => {
   const API = "/api/saito/posts", KEY = "saitoPostPass", DRAFT = "saitoDraft";
   const $ = (s, root = document) => root.querySelector(s);
@@ -97,7 +97,7 @@
     redraw();
   }
 
-  // ---- 斎藤さん専用の「書く」箱 ----
+  // ---- 齊藤さん専用の「書く」箱 ----
   function shrink(file) {      // 写真はスマホの中で小さくしてから送る（長い辺 1600px・JPEG）
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file), im = new Image();
@@ -118,7 +118,7 @@
     const host = $("#saito-writer"); if (!host) return null;
     host.innerHTML = `
 <details class="write" id="write">
-  <summary>斎藤さん専用：ブログを書く</summary>
+  <summary>齊藤さん専用：ブログを書く</summary>
   <form novalidate autocomplete="on">
     <label class="f-label" for="w-pass">合言葉</label>
     <input class="f-input" id="w-pass" name="password" type="password" autocomplete="current-password" />

@@ -1,4 +1,4 @@
-// 斎藤さんの投稿の写真を返す
+// 齊藤さんの投稿の写真を返す
 import { store, IMG_KEY } from "../lib/saito.mjs";
 
 export default async (req) => {
