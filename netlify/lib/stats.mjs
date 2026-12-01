@@ -1,5 +1,6 @@
 // ホームページの「見られた数」を数える共通部分（Netlify Functions から読む）
-// 数えるもの: どのページが見られたか・どこから来たか（来る前のサイトの名前だけ）・どのボタンが押されたか。
+// 数えるもの: どのページが見られたか・どこから来たか（来る前のサイトの名前だけ）・どのボタンが押されたか・
+// 見ていた秒数とページのどこまで見たか（12/1〜。ページを開くたびに作る使い捨ての番号でまとめる）。
 // IPアドレス・端末の番号・クッキーは使わないし、保存もしない。
 // 保存先: Netlify Blobs の「letoa-stats」。数を見る合言葉: 環境変数 STATS_PASSCODE（コードには書かない）
 import crypto from "node:crypto";
@@ -10,6 +11,9 @@ export const SITE = "hair-care-salon-letoa.hair";
 const PATH = /^\/[A-Za-z0-9_\-./]{0,120}$/;
 const HOST = /^[a-z0-9][a-z0-9.-]{0,79}$/;
 const FROM = /^[a-z0-9-]{1,16}$/;      // 入口の印（?from=gbp など）
+const SEC = /^[a-z0-9-]{1,24}$/;       // ページの中の場所の名前（section の id）
+const VID = /^[a-z0-9]{4,12}$/;        // ページを開くたびに作る使い捨ての番号
+const MAXSEC = 3600;                   // 1回の表示で数える時間の上限（秒）
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|node-fetch|go-http/i;
 
 export async function store() {
@@ -61,6 +65,14 @@ export async function record(s, b) {
   const f = cleanFrom(b.f);
   if (b.t === "v") key = `v~${p}~${f ? "@" + f : cleanHost(b.r)}~${b.n ? 1 : 0}`;
   else if (b.t === "c" && CLICKS.includes(b.k)) key = `c~${p}~${b.k}~${f || 0}`;
+  else if (b.t === "d") {      // 見ていた秒数：d~ページ~秒~場所の順番.場所の名前~使い捨ての番号
+    const sec = Math.round(Number(b.s));
+    const vid = String(b.vid || "");
+    if (!(sec >= 1 && sec <= 1800) || !VID.test(vid)) return false;
+    const di = Number.isInteger(b.di) && b.di >= 0 && b.di <= 60 ? b.di : -1;
+    const id = di >= 0 && SEC.test(String(b.id || "")) ? b.id : "-";
+    key = `d~${p}~${sec}~${di}.${id}~${vid}`;
+  }
   else return false;
   await s.set(`e/${day()}/${key}~${Date.now().toString(36)}${crypto.randomBytes(3).toString("hex")}`, "1");
   return true;
@@ -73,14 +85,27 @@ async function daySum(s, d, freeze) {
   if (freeze) { const got = await s.get(SUM, { type: "json" }); if (got) return got; }
   const prefix = `e/${d}/`;
   const { blobs } = await s.list({ prefix });
-  const sum = { v: {}, s: 0, r: {}, c: {}, cf: {} };
+  const sum = { v: {}, s: 0, r: {}, c: {}, cf: {}, t: {}, dp: {} };
+  const views = new Map();      // 見ていた時間を、ページを開いた1回ごとにまとめる
   for (const { key } of blobs) {
-    const [t, p, x, n] = key.slice(prefix.length).split("~");
+    const [t, p, x, n, vid] = key.slice(prefix.length).split("~");
     if (t === "v") { add(sum.v, p); if (n === "1") { sum.s++; add(sum.r, x); } }      // 来た先は、訪問の最初の1ページだけ数える
     else if (t === "c") {
       sum.c[x] = sum.c[x] || {}; add(sum.c[x], p);
       if (n && n !== "0") { sum.cf[n] = sum.cf[n] || {}; add(sum.cf[n], x); }      // 入口の印ごとの、押されたボタン
     }
+    else if (t === "d" && vid) {
+      const k = p + "~" + vid, e = views.get(k) || { p, s: 0, di: -1, at: "-1.-" };
+      e.s += Number(x) || 0;
+      const di = parseInt(n, 10);
+      if (di > e.di) { e.di = di; e.at = n; }      // いちばん下まで見た場所
+      views.set(k, e);
+    }
+  }
+  for (const e of views.values()) {
+    const tt = sum.t[e.p] || (sum.t[e.p] = [0, 0]);      // [合計の秒, 時間を数えた回数]
+    tt[0] += Math.min(e.s, MAXSEC); tt[1]++;
+    sum.dp[e.p] = sum.dp[e.p] || {}; add(sum.dp[e.p], e.at);
   }
   if (freeze) await s.setJSON(SUM, sum);      // 2日より前の日は、まとめを1回作ったら、それを使う
   return sum;
@@ -92,10 +117,20 @@ export async function report(s, days) {
   for (let i = days - 1; i >= 0; i--) list.push({ d: day(Date.now() - i * 86400_000), freeze: i >= 2 });
   const sums = [];
   for (let i = 0; i < list.length; i += 10) sums.push(...(await Promise.all(list.slice(i, i + 10).map((x) => daySum(s, x.d, x.freeze)))));
-  const out = { days, daily: [], pages: {}, refs: {}, clicks: {}, clickPages: {}, fromClicks: {}, views: 0, visits: 0, first: null };
+  const out = { days, daily: [], pages: {}, refs: {}, clicks: {}, clickPages: {}, fromClicks: {}, time: {}, depth: {}, timeFirst: null, views: 0, visits: 0, first: null };
   sums.forEach((sum, i) => {
     const v = Object.values(sum.v).reduce((a, b) => a + b, 0);
-    out.daily.push({ d: list[i].d, v, s: sum.s });
+    let ds = 0, dn = 0;
+    for (const [p, [sec, n]] of Object.entries(sum.t || {})) {
+      const o = out.time[p] || (out.time[p] = [0, 0]);
+      o[0] += sec; o[1] += n; ds += sec; dn += n;
+    }
+    if (dn && !out.timeFirst) out.timeFirst = list[i].d;
+    for (const [p, at] of Object.entries(sum.dp || {})) {
+      out.depth[p] = out.depth[p] || {};
+      for (const [k, n] of Object.entries(at)) add(out.depth[p], k, n);
+    }
+    out.daily.push({ d: list[i].d, v, s: sum.s, ts: ds, tn: dn });
     out.views += v; out.visits += sum.s;
     if (v && !out.first) out.first = list[i].d;
     for (const [p, n] of Object.entries(sum.v)) add(out.pages, p, n);

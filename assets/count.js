@@ -1,5 +1,6 @@
 /* ホームページの「見られた数」を数える。
-   送るのは「見たページ・来る前のサイトの名前・入口の印・押したボタンの種類」だけ。クッキーは使わず、個人は特定しない。
+   送るのは「見たページ・来る前のサイトの名前・入口の印・押したボタンの種類・見ていた秒数・ページのどこまで見たか」だけ。
+   クッキーは使わず、個人は特定しない（見ていた秒数に付ける番号は、ページを開くたびに作る使い捨て）。
    /stats/ で「この端末で見たぶんは数えない」にした端末では、何も送らない。 */
 (function () {
   try {
@@ -48,4 +49,36 @@
     var k = kind(a);
     if (k) send({ t: "c", p: location.pathname, k: k, f: f });
   }, true);
+
+  // ---- 見ていた時間と、ページのどこまで見たか（2026-12-01 ボブ「どこのページが長い時間見られたか」）----
+  // 数えるのは「画面に出ていて、3分以内に操作（画面を動かす・タップなど）があった」秒だけ。開きっぱなしの時間は数えない。
+  // 画面を離れたとき（ほかのアプリ・タブ・ページへ移る）に、前に送ってから増えたぶんを送る。
+  var vid = Math.random().toString(36).slice(2, 10) || "v0", act = 0, sent = 0, last = Date.now(), deep = -1;
+  var secs = [].slice.call(document.querySelectorAll("section[id]"));
+  ["scroll", "pointerdown", "keydown", "touchstart", "wheel", "mousemove"].forEach(function (ev) {
+    window.addEventListener(ev, function () { last = Date.now(); }, { passive: true, capture: true });
+  });
+  setInterval(function () {
+    if (document.visibilityState === "visible" && Date.now() - last < 180000) act++;
+  }, 1000);
+  function reach(i) { if (i > deep) deep = i; }
+  if (secs.length && "IntersectionObserver" in window) {
+    // 画面の上から65%の所まで入ってきた場所を「見た」とする
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) reach(secs.indexOf(e.target)); });
+    }, { rootMargin: "0px 0px -35% 0px" });
+    secs.forEach(function (s) { io.observe(s); });
+    window.addEventListener("scroll", function () {      // いちばん下まで来たら、最後の場所まで見たことにする
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) reach(secs.length - 1);
+    }, { passive: true });
+  }
+  function flush() {
+    var d = Math.min(act - sent, 1800);
+    if (d < 1) return;
+    sent = act;
+    var id = deep >= 0 && secs[deep] ? String(secs[deep].id).toLowerCase() : "";
+    send({ t: "d", p: location.pathname, s: d, di: deep, id: /^[a-z0-9-]{1,24}$/.test(id) ? id : "", vid: vid });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); else last = Date.now(); });
+  window.addEventListener("pagehide", flush);
 })();
