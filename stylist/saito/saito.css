@@ -188,3 +188,43 @@ section[id] { scroll-margin-top:72px; }
 /* いちばん上：3枚の写真の帯 */
 .sp-strip { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 26px; }
 .sp-strip img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:4px; box-shadow:0 10px 26px -20px rgba(51,53,47,.5); }
+
+/* ── 2026-12-17 ボブ「齊藤さんのページもうちょっとAI感なくせないかな」→ 飾りを減らす（文は変えていない）──
+   やめたもの：英字の小見出し、見出しの頭の線、丸いアイコンと色の縦線のカード、チェックの印、
+   番号の丸、年表の点と英字、大きな引用符と緑のカード、写真の影、上の帯のグラデーション、点線の箱。
+   色の帯（11/27 ボブの頼み）はそのまま。区切りは細い線だけにする。 */
+.sp-hero { background:#eef1e8; }
+.sp-eyebrow { font-size:12px; letter-spacing:.12em; color:#6f7861; margin-bottom:22px; }
+.sp-h, .sp-gh { display:block; }
+.sp-h::before, .sp-gh::before { content:none; display:none; }
+.sp-tags { display:block; margin:-18px 0 28px; font-size:13px; line-height:1.9; letter-spacing:.04em; color:#52564c; }
+.sp-strip img, .sp-gallery img { box-shadow:none; border-radius:2px; }
+.sp-name { background:none; border:0; border-top:1px solid #cfd4c4; border-bottom:1px solid #cfd4c4; border-radius:0; box-shadow:none; padding:16px 0; }
+.sp-mark { background:none; padding:0; }
+/* 得意なこと：カードをやめて、線で区切った一覧に */
+#skills .sp-card { display:block; margin-top:0 !important; background:none; border:0; border-top:1px solid #dcd9cd; border-radius:0; padding:18px 0; }
+#skills .sp-card:last-child { border-bottom:1px solid #dcd9cd; }
+/* こんな方に／指名してくださっていた方へ：白いカードとチェックをやめる */
+.saito-for { gap:0; }
+.saito-for li, .sp-sage .saito-for li { display:block; background:none; border:0; border-top:1px solid #d3d8c8; border-radius:0; padding:12px 0; }
+.saito-for li:last-child, .sp-sage .saito-for li:last-child { border-bottom:1px solid #d3d8c8; }
+.sp-sage .saito-for li.sp-top { background:none; border-color:#d3d8c8; color:#33352f; font-weight:500; }
+/* 初めての方へ：番号は丸をやめて、ふつうの数字に */
+.sp-steps { gap:0; }
+.sp-steps li { background:none; border:0; border-top:1px solid #dcd9cd; border-radius:0; padding:16px 0; }
+.sp-steps li:last-child { border-bottom:1px solid #dcd9cd; }
+@media (min-width: 768px) { .sp-steps { column-gap:32px; } .sp-steps li:nth-last-child(2):nth-child(odd) { border-bottom:1px solid #dcd9cd; } }
+.sp-num { width:auto; height:auto; border-radius:0; background:none; display:block; font-family:'Zen Old Mincho',serif; font-style:normal; font-size:15px; color:#6f7861; margin-top:0; }
+.sp-num::after { content:"."; }
+.sp-time, .sp-price { background:none; border:0; border-radius:0; padding:0; margin-top:32px; }
+/* ストーリー：点と縦の線をやめて、細い線で区切る */
+.sp-tl > div + div { margin-top:28px; padding-top:24px; border-top:1px solid #e3e0d4; }
+.sp-quote { background:none; border-radius:0; padding:24px 0 0 !important; margin-top:28px !important; }
+.sp-quote .text-ink { color:#33352f; }
+.sp-quote .text-clay { color:#9c8f7a; }
+/* プロフィール・お店の表も、白い箱をやめて線だけに */
+.sp-cloud table.cond { background:none; border:0; border-radius:0; }
+.sp-cloud .cond th { padding-left:0; }
+.sp-cloud .cond td { padding-right:0; }
+.sp-cloud .cond tr:first-child th, .sp-cloud .cond tr:first-child td { border-top:1px solid #dcd9cd; }
+.sp-cloud .cond tr:last-child th, .sp-cloud .cond tr:last-child td { border-bottom:1px solid #dcd9cd; }
